@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #ff4d6d, #ff8fab, #ffb3c6, #ffc2d1, #ff5d8f);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      min-height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+h1 {
+  font-size: 5em;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  letter-spacing: 2px;
+  line-height: 1.15;
+  color: black;
+  text-shadow: 0 0 10px rgba(255,255,255,0.35);
+  animation: fadeIn 2s ease-in-out;
+}
+
+p {
+  font-size: 2em;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 500;
+  color: black;
+  margin-top: 10px;
+  opacity: 0;
+  animation: fadeIn 3s ease-in-out forwards;
+  animation-delay: 1.5s;
+}
+
+button {
+  margin-top: 20px;
+  padding: 16px 30px;
+  font-size: 1.4em;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff6b81;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff6b81;
+  color: white;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);} 
+  to {opacity: 1; transform: translateY(0);} 
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 50px;
+  height: 70px;
+  background: red;
+  border-radius: 50%;
+  animation: float 6s infinite ease-in;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-120vh); }
+}
+
+.moving-text { position: absolute; width: 100%; top: 40%; overflow: hidden; white-space: nowrap; z-index: 1; opacity: 0.25; }
+
+.moving-text span { display: inline-block; font-size: 95px; font-weight: bold; color: #fff; text-shadow: 0 0 5px #fff, 0 0 10px #ff4da6, 0 0 20px #ff4da6, 0 0 40px #ff66c4; animation: moveText 15s linear infinite; }
+
+@keyframes moveText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } } </style>
+
+</head>
+<body><div class="moving-text">
+  <span>I LOVE YOU ✨ HAPPY BIRTHDAY ✨ FOREVER WITH YOU 💖</span>
+</div><div class="container">
+  <h1>🎂 Selamat Ulang Tahun! 🎉</h1>
+  <p id="message">Semoga harimu penuh kebahagiaan, tawa, dan semua impianmu tercapai 💖</p>
+  <button onclick="showSurprise()">Klik Untuk Sesuatu </button>
+</div><script>
+  window.addEventListener('load', () => {
+    const music = document.getElementById('bgMusic');
+    music.volume = 1.0;
+
+    const playMusic = () => {
+      music.play().catch(() => {});
+      document.removeEventListener('click', playMusic);
+      document.removeEventListener('touchstart', playMusic);
+    };
+
+    document.addEventListener('click', playMusic);
+    document.addEventListener('touchstart', playMusic);
+  });
+
+  function showSurprise() {
+    alert("makasih banyak buat selama ini,makasih udh pernah ngejalanin cerita bareng2,makasih atas segala nya yg kamu kasih,makasih karna udh luangin waktu kamu buat aku pookokknyaaa apapun itu makaasihh yaakk.aku seneng bisa kenal kamu selama ini meskipun kita udah ada jalan masing2 aku harap kamu ga akan lupa sama aku");
+    createBalloons();
+  }
+
+  function createBalloons() {
+    for (let i = 0; i < 20; i++) {
+      let balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      balloon.style.left = Math.random() * 100 + 'vw';
+      balloon.style.background = randomColor();
+      balloon.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.body.appendChild(balloon);
+    }
+  }
+
+  function randomColor() {
+    const colors = ['#ff6b81', '#ff9ff3', '#feca57', '#48dbfb', '#1dd1a1'];
+    return colors[Math.floor(Math.random() * colors.length)];
+  }
+
+
+  function createRainLove() {
+    setInterval(() => {
+      const love = document.createElement('div');
+      love.innerHTML = ['💖','💕','💘','💝'][Math.floor(Math.random()*4)];
+      love.classList.add('rainLove');
+      love.style.left = Math.random() * window.innerWidth + 'px';
+      love.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      love.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.body.appendChild(love);
+
+      setTimeout(() => {
+        love.remove();
+      }, 6000);
+    }, 250);
+  }
+
+  createRainLove();
+</script><style>
+  .rainLove {
+    position: fixed;
+    top: -50px;
+    z-index: 999;
+    animation: fall linear forwards;
+    pointer-events: none;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(-50px) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  body::before {
+    position: fixed;
+    inset: 0;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 65%);
+    z-index: -2;
+  }
+</style><video id="bgMusic" autoplay loop playsinline style="display:none;">
+  <source src="mey.mp4" type="video/mp4">
+</video><div id="photoBox">
+  <img id="draggablePhoto" src="meryza.jpg" alt="Foto Ulang Tahun">
+</div><style>
+  #photoBox {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+  }
+
+  #draggablePhoto {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    cursor: grab;
+    transition: 0.3s;
+    user-select: none;
+  }
+
+  #draggablePhoto:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+    box-shadow: 0 0 35px #ff4da6;
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff4da6;
+    font-size: 24px;
+    animation: fly 1.5s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes fly {
+    0% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-100px) scale(1.8);
+    }
+  }
+</style><script>
+  const photo = document.getElementById('draggablePhoto');
+  let isDragging = false;
+  let offsetX, offsetY;
+
+  photo.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    offsetX = e.clientX - photo.offsetLeft;
+    offsetY = e.clientY - photo.offsetTop;
+    createHearts(e.pageX, e.pageY);
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    photo.style.position = 'absolute';
+    photo.style.left = (e.pageX - offsetX) + 'px';
+    photo.style.top = (e.pageY - offsetY) + 'px';
+    createHearts(e.pageX, e.pageY);
+  });
+
+  document.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+
+  function createHearts(x, y) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '💖';
+    heart.style.left = x + 'px';
+    heart.style.top = y + 'px';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 1500);
+  }
+</script></body>
+</html>
